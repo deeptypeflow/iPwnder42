@@ -1,3 +1,5 @@
+// Modified by deeptypeflow, December 2026
+// Updated to look for our custom PWND string injected by the patched payloads.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,7 +44,7 @@ int i3gs_bootrom(usb_device_t device) {
 }
 
 int usb_is_checkm8_dfu(usb_device_t device) {
-    char* pwnd_ptr = strstr((char*)device->serial, "PWND:[checkm8]");
+    char* pwnd_ptr = strstr((char*)device->serial, "PWND:[andra1n]");
     if(!pwnd_ptr) {
         return 0;
     }
@@ -378,5 +380,6 @@ usb_device_t usb_reconnect(usb_device_t device, float wait) {
     }
     return NULL;
 }
+
 
 
